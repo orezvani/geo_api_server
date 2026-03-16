@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  pygeoapi:
+    build:
+      context: .               # looks for dockerfile here
+        #image: geopython/pygeoapi:latest
+    image: my-pygeoapi:xarray
+    container_name: pygeoapi
+    ports:
+      - "5000:80"              # image serves on port 80 internally
+    environment:
+      - PYGEOAPI_SERVER_URL=http://localhost:5000
+      - PYGEOAPI_CONFIG=/pygeoapi/local.config.yml
+    volumes:
+      - ./pygeoapi-config.yml:/pygeoapi/local.config.yml:ro
+      - ./data:/data:ro
+

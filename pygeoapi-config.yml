@@ -1,0 +1,81 @@
+
+# pygeoapi configuration for Forest Hill NetCDF coverage data
+server:
+    bind:
+        host: 0.0.0.0
+        port: 5000
+    url: http://localhost:5000
+    mimetype: application/json; charset=utf-8
+    encoding: utf-8
+    language: en-US
+    gzip: false
+    pretty_print: true
+    limit: 10
+    map:
+        url: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+        attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'
+
+logging:
+    level: INFO
+
+metadata:
+    identification:
+        title: DEA Satelite Processing API
+        description: An API for accessing DEA Satelite Processing data
+        keywords: [geospatial, data, api]
+        keywords_type: theme
+        terms_of_service: https://example.com/terms
+        url: https://example.com/
+    license:
+        name: CC-BY 4.0
+        url: https://creativecommons.org/licenses/by/4.0/
+    provider:
+        name: Commonwealth Scientific and Industrial Research Organisation (CSIRO) 
+        url: https://csiro.au/
+    contact:
+        name: Damien Ayers
+        position: Senior Software Engineer 
+        address: 101 Clunies Ross St, Black Mountain
+        city: Canberra
+        stateorprovince: ACT
+        phone: 1300 363 400
+        email: damien.ayers@csiro.au
+        url: https://example.org/me
+        hours: 08:00-16:00
+        instructions: During office hours
+        role: Senior Software Engineer
+
+# ----------------- Main Data Resource Configuration -----------------
+resources:
+    forest_hill:
+        type: collection
+        title: Forest Hill Environmental Data
+        description: Time-series coverage data for the Forest Hill area.
+        keywords:
+            - forest
+            - environmental
+            - netcdf
+            - coverage
+        extents:
+            spatial:
+                # IMPORTANT: Update this bbox to match your data's actual extent
+                bbox: [152.355938543156, -27.58350128111483, 152.3676618756487, -27.569596073902666]
+            temporal:
+                # IMPORTANT: Update this interval to match your data's time range
+                begin: 2022-01-01T00:00:00Z
+                end: 2022-12-31T23:59:59Z
+        
+        # ----------------- Provider Definition -----------------
+        providers:
+          - type: coverage
+            name: xarray
+            # Use a glob pattern to read all NetCDF files in the directory
+            data: /data/ga_*.nc
+            # Provider-specific options
+            x_field: x
+            y_field: y
+            time_field: time
+            storage_crs: "EPSG:32756"
+            format:
+                name: netcdf
+                mimetype: application/x-netcdf
